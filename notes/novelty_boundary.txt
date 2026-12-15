@@ -1,0 +1,116 @@
+创新边界核查（截至2026-12-14，纽约时间）
+
+结论先行
+当前方案尚不能主张“首次冻结预测器做金融残差修正”“首次零初始化修正”“首次决策导向组合训练”或“首次用预测约束稳定决策学习”。这些方向已有直接或相邻研究。
+可以继续检验的窄问题是：在冻结同一预测器、匹配可训练参数和净收益训练目标后，离散状态修正相对连续修正，是否存在可重复的扣费组合增量？目前属于待验证假设，不是已建立的方法创新。
+检索不能证明不存在同类工作。本轮为有边界的相关工作核查，不是穷尽性系统综述或优先权认定。
+
+检索范围和记录
+主要入口：arXiv原文/摘要、PMLR会议页面、IJCAI论文页面、作者官方代码、出版社摘要。
+核心查询：frozen backbone residual correction stock prediction；decision-focused fine-tuning pretrained；portfolio prediction-loss regularization；residual vector quantization portfolio；dual-space governance portfolio。
+确认下列公开记录的题名/时间及摘要，并对最接近的冻结股票修正、GovE2E、金融事件锚定和长仓DFL阅读相应HTML方法或讨论。其余以摘要/官方实现说明为主，不能据此推断论文未做所有相关实验。
+未取得/未完整阅读全文的记录明确按该证据层级描述；未进行同数据的外部论文收益复现。
+
+一、最直接的重叠
+
+[1] Hybrid Neural-Classical Correction for Frozen Time Series Foundation Models: A Comprehensive Ablation Study on High-Frequency Stock Prediction
+Kasun Dewage, Suranadi De Silva, Shankhadeep Mondal；arXiv预印本，2026-08-09。
+https://arxiv.org/abs/2608.08825
+https://arxiv.org/html/2608.08825v1
+已核实：冻结TimesFM，在高频股票预测中增加神经及随机森林修正；神经输出采用零初始化。
+重叠：冻结金融预测器+残差/修正模块+安全初始化，不能作为我们的首创。
+区别：我们的主干是小型GRU，输入为日频20日窗口，候选使用固定离散码本，并通过扣费组合目标训练小修正；这些区别本身不保证贡献。
+证据：摘要及方法III-A/III-B/III-C。不能把该文的高频预测相关性与我们的日频组合收益直接比较。
+
+[2] Learning tilt intensity and direction in end-to-end portfolio optimization with dual-space governance
+Huijia Wang, Angelos Stefanidis, Zhengyong Jiang, Jionglong Su；本轮按arXiv公开预印本记录，2026-12-08。
+https://arxiv.org/abs/2612.12578
+https://arxiv.org/html/2612.12578v1
+已核实：GovE2E学习倾斜方向和强度，含配置残差、预测误差预算、风格及相对等权的主动风险惩罚。
+重叠：控制信号尺度、约束偏离参考组合、用约束稳定端到端投资，已有很近研究。
+区别：我们目前冻结原预测器，在收益预测空间施加小幅离散修正；惩罚修正相对原预测的幅度，不是该文完整双空间治理，也没有复制其风格约束。
+证据：摘要与方法章节。不能宣称“首次受控组合修正”；也未证明我们优于GovE2E。
+
+[3] From Prediction to Decision: Decision-Focused Fine-Tuning of Autoregressive Tabular Transformers for Cost-Sensitive Financial Events
+Ashkan Golgoon及合作者；arXiv预印本，2026-11-25。
+https://arxiv.org/abs/2611.34858
+https://arxiv.org/html/2611.34858v1
+已核实：金融事件预测器按效用微调，KL及语言建模锚用于保持预训练模型特性。
+重叠：预训练后转决策目标+参考模型锚定，不能作为我们的首创。
+区别：该文是欺诈等事件的离散动作成本，不是股票约束组合；我们当前保守候选用修正平方惩罚，不使用KL。
+证据：摘要、方法Decision scope and anchors及相关工作。
+
+二、离散因子和端到端组合的直接背景
+
+[4] Vector-Quantized Discrete Latent Factors Meet Financial Priors: Dynamic Cross-Sectional Stock Ranking Prediction for Portfolio Construction（PRISM-VQ）
+Namhyoung Kim, Jae Wook Song；IJCAI 2026。
+https://ijcai.org/proceedings/2026/492
+已核实：离散潜在因子、专家金融先验、结构条件时序MoE的两阶段框架。
+不能声称首次金融VQ；我们的KMeans固定码本不是其完整VQ-VAE/Transformer/MoE复现。
+原文存在股票层面的载荷/时序结构，不能把“同码预测相同”泛称为原论文缺陷；那是本项目早期简化预测头的限制。
+证据：官方全文页面的框架/实现说明。
+
+[5] FactorVQVAE: Discrete latent factor model via Vector Quantized Variational Autoencoder
+Namhyoung Kim, Seung Eun Ock, Jae Wook Song；Knowledge-Based Systems，2025，318:113460。
+https://doi.org/10.1016/j.knosys.2025.113460
+https://github.com/finxlab/FactorVQVAE
+已核实：离散潜在因子用于股票预测及组合；官方实现含VQ-VAE与后续GPT训练。
+不能声称首次离散股票因子；当前候选没有VAE重构目标，码本由训练期冻结GRU表示的KMeans得到。
+证据：出版社检索摘要及官方实现说明；本轮未完整取得出版社全文。
+
+[6] Deep Learning for Portfolio Optimization
+Zihao Zhang, Stefan Zohren, Stephen Roberts；2020预印本。
+https://arxiv.org/abs/2005.13665
+https://arxiv.org/html/2005.13665
+已核实：神经网络直接输出多头权重并优化Sharpe，报告交易成本与波动缩放。
+不能声称首次深度组合优化或首次评估成本；我们的差别是保留预测接口，通过可微凸层落实约束，并按实际自融资扣费财富因子训练。
+证据：方法及实验费用口径。原文多资产配置口径与本项目固定股票池不同。
+
+三、稳定化与梯度问题：相关但不能混为同一方法
+
+[7] Prediction Loss Guided Decision-Focused Learning
+Haeun Jeon及合作者；arXiv预印本，2025-09-10。
+https://arxiv.org/abs/2509.08359
+已有：用预测损失梯度引导决策更新，研究稳定性。我们的固定修正平方惩罚不是其梯度引导算法，也不自带该文收敛保证。
+证据：原始摘要；不能把“加预测相关正则稳定DFL”笼统写成新概念。
+
+[8] Decision-Induced Ranking Explains Prediction Inflation and Excessive Turnover in SPO-Based Portfolio Optimization
+Yi Wang, Takashi Hasuike；arXiv预印本，2026-05首发、2026-07修订。
+https://arxiv.org/abs/2605.01176
+已有：分析SPO信号膨胀、换仓不稳定，评估输出缩放、裁剪及部分调整。
+我们的直接凸层梯度不是SPO代理；该文不能证明我们失败原因，但说明“控制信号尺度/换手”已有明确先例。
+证据：原始摘要。
+
+[9] Decision-focused Sparse Tangent Portfolio Optimization
+Haeun Jeon及合作者；ICML 2026，PMLR 306。
+https://proceedings.mlr.press/v306/jeon26a.html
+已有：DPP兼容的组合层与可微稀疏选择，目标对齐下游组合表现。
+我们不实现其基数约束/稀疏切线组合；普通可微优化层不是本项目创新。
+证据：会议官方摘要。
+
+[10] Does End-to-End Portfolio Optimization Always Need Constrained Decision-Focused Learning?
+Christian Abou Hamad及合作者；arXiv预印本，2026-12-01。
+https://arxiv.org/abs/2612.02021
+https://arxiv.org/html/2612.02021v1
+已有：在协方差学习/最小方差任务中比较不同训练约束，分析长仓约束阻断部分梯度。
+它支持谨慎检验“任务对齐必然更好”，但不能直接推出我们收益预测修正的结论。
+证据：摘要及问题/结果讨论。
+
+[11] A generative pre-trained transformer-based decision focused framework for wind-solar joint learning on distributed network
+Applied Energy，2026，417:128034。
+https://doi.org/10.1016/j.apenergy.2026.128034
+已有：分阶段决策微调与信赖域约束偏差修正，应用在能源调度。
+因此即使不限定金融，“受限修正+决策学习”也不能笼统称首次。任务/损失/约束不同，不是本项目同数据基准。
+证据：出版社摘要及Highlights，本轮未阅读全文。
+
+主张边界（可直接用于论文筹备）
+可以写：提出并实现一个轻量的冻结GRU离散状态修正候选；以参数匹配的连续修正检验离散化是否必要；公开记录失败初始化、固定预算与验证选轮次的差异。
+暂不能写：首次冻结金融模型修正；首次金融VQ；首次有锚DFL；首次可微成本组合；稳定超过GRU；优于PRISM-VQ或GovE2E；已证明经济因子语义或统计显著性。
+若连续修正更好：把贡献转为“离散化何时有用/无用”的机制与实证边界，不包装成离散优越。
+若离散仅在已重复使用的验证集胜出：只报告探索性证据，仍需逐切点重新拟合、多个独立起点及真正留出结果。
+
+建议工作题名（均为暂定）
+Do Discrete-State Corrections Add Value to Cost-Aware Equity Portfolios? A Matched Continuous–Discrete Study
+受约束的离散状态修正能否改善股票组合？连续—离散匹配对照研究
+
+这份核查完成的是创新边界的明确化，不是新颖性认证或可发表性保证。
