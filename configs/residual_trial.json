@@ -1,0 +1,15 @@
+{
+  "data_dir": "data/processed/lseg_research_v1",
+  "checkpoint": "outputs/day3_gru_lseg/best_gru.pt",
+  "output_dir": "outputs/residual_trial_v1",
+  "codebook_seeds": [42, 43, 44],
+  "num_codes": 32,
+  "kmeans_n_init": 10,
+  "epochs": 3,
+  "learning_rate": 0.00001,
+  "anchor_weight": 0.0,
+  "max_weight": 0.1,
+  "risk_aversion": 10.0,
+  "buy_cost": 0.0005,
+  "sell_cost": 0.0005
+}

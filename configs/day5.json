@@ -1,0 +1,14 @@
+{
+  "data_dir": "data/processed/lseg_research_v1",
+  "checkpoint": "outputs/day4_anchor/best_anchor.pt",
+  "output_dir": "outputs/day5_portfolio",
+  "training_dates": 12,
+  "max_weight": 0.1,
+  "risk_aversion": 10.0,
+  "buy_cost": 0.0005,
+  "sell_cost": 0.0005,
+  "risk_lookback": 60,
+  "anchor_weight": 0.01,
+  "learning_rate": 0.00001,
+  "seed": 42
+}

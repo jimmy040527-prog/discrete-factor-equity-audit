@@ -1,0 +1,17 @@
+{
+  "data_dir": "data/processed/lseg_research_v1",
+  "checkpoint": "outputs/day3_gru_lseg/best_gru.pt",
+  "codebook": "outputs/residual_trial_v1/codebook_s42.npz",
+  "output_dir": "outputs/continuous_control_v1",
+  "modes": ["continuous", "discrete"],
+  "seed": 42,
+  "epochs": 3,
+  "strength": 1000.0,
+  "learning_rate": 0.00001,
+  "max_weight": 0.1,
+  "risk_aversion": 10.0,
+  "buy_cost": 0.0005,
+  "sell_cost": 0.0005,
+  "primary_endpoint": "fixed epoch3 paired validation net-return difference: discrete minus continuous",
+  "secondary_endpoint": "validation-selected best among epochs0–3; exploratory only"
+}

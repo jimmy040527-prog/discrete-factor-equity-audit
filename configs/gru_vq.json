@@ -1,0 +1,17 @@
+{
+  "data_dir": "data/processed/weekly_v1",
+  "output_dir": "outputs/gru_vq_development",
+  "hidden_dim": 32,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "max_epochs": 30,
+  "patience": 5,
+  "gradient_clip": 1.0,
+  "seed": 42,
+  "device": "cpu",
+  "checkpoint_selection": "validation_mse",
+  "num_codes": 32,
+  "commitment_weight": 0.25,
+  "vq_loss_weight": 1.0
+}

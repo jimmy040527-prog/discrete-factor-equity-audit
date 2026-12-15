@@ -1,0 +1,10 @@
+{
+  "11850": {
+    "successor_isin": "US30233Q1085",
+    "predecessor_isin": "US30231G1022",
+    "effective_date": "2026-07-01",
+    "exchange_ratio": 1.0,
+    "reason": "ExxonMobil redomiciliation successor; economic holding continuity, distinct legal security IDs",
+    "source": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/R9.htm"
+  }
+}

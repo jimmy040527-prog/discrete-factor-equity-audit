@@ -1,0 +1,21 @@
+{
+  "raw_dir": "data/raw/crsp_top50_2015",
+  "output_dir": "data/processed/weekly_v1",
+  "lookback": 20,
+  "holding_sessions": 5,
+  "rebalance_stride": 5,
+  "research_start": "2016-01-01",
+  "research_end": "2024-12-31",
+  "train_end_exclusive": "2022-01-01",
+  "validation_end_exclusive": "2023-01-01",
+  "observation": "after decision-date close",
+  "execution": "next session close",
+  "exit": "five trading sessions after execution",
+  "buy_cost_bps": 5,
+  "sell_cost_bps": 5,
+  "cash_return": 0.0,
+  "weight_cap": 0.10,
+  "seed": 42,
+  "evaluation_status": "2023-2024 includes previously inspected development observations; not pristine holdout",
+  "calendar_status": "union of CRSP sample dates; independent exchange-calendar verification pending"
+}

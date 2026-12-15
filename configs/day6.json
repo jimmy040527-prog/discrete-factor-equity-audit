@@ -1,0 +1,16 @@
+{
+  "data_dir": "data/processed/lseg_research_v1",
+  "checkpoint": "outputs/day4_anchor/best_anchor.pt",
+  "output_dir": "outputs/day6_decision",
+  "variants": ["full", "no_anchor", "no_cost"],
+  "seed": 42,
+  "epochs": 3,
+  "patience": 2,
+  "learning_rate": 0.00001,
+  "anchor_weight": 0.01,
+  "max_weight": 0.1,
+  "risk_aversion": 10.0,
+  "buy_cost": 0.0005,
+  "sell_cost": 0.0005,
+  "sensitivity_bps": [0, 5, 10, 25]
+}

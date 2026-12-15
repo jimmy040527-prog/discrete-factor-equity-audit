@@ -1,0 +1,7 @@
+{
+  "rics": ["AAPL.O", "MSFT.O", "NVDA.O"],
+  "request_start": "2025-10-01",
+  "panel_start": "2026-01-01",
+  "end": "2026-12-11",
+  "output_dir": "data/raw/lseg_batches"
+}

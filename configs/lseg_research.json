@@ -1,0 +1,16 @@
+{
+  "universe": "data/raw/lseg_top50_mapping/universe_lseg.csv",
+  "raw_dir": "data/raw/lseg_top50_2015_v1",
+  "output_dir": "data/processed/lseg_research_v1",
+  "request_start": "2015-01-01",
+  "research_start": "2016-01-01",
+  "end": "2026-12-11",
+  "train_end_exclusive": "2022-01-01",
+  "validation_end_exclusive": "2025-01-01",
+  "lookback": 20,
+  "holding_sessions": 5,
+  "rebalance_stride": 5,
+  "calendar": "XNYS",
+  "purpose": "Day3 supervised development; terminal ledger required before portfolio evaluation",
+  "events": "configs/lseg_event_ledger.json"
+}

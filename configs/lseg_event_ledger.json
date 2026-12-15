@@ -1,0 +1,42 @@
+{
+  "policy": "Preserve securities. Exclude only supervised label windows crossing unvalued terminal events; retain an explicit audit. Never substitute zero/cash for unknown final proceeds. Portfolio evaluation stays blocked until unresolved entitlements are valued.",
+  "events": [
+    {
+      "permno": 11552,
+      "effective_date": "2019-11-20",
+      "kind": "cash_stock_right_merger",
+      "cash_per_share": 50.0,
+      "successor_share_ratio": 1.0,
+      "successor": "BMY",
+      "rights_per_share": 1.0,
+      "right_symbol": "BMYRT",
+      "status": "terminal_valuation_unresolved",
+      "final_right_outcome_date": "2021-01-01",
+      "final_right_payment": 0.0,
+      "warning": "The later zero payment cannot be used as the CVR's 2019 market value. CELG_r is a different legacy right.",
+      "sources": [
+        "https://investors.bms.com/iframes/press-releases/press-release-details/2019/Bristol-Myers-Squibb-Completes-Acquisition-of-Celgene-Creating-a-Leading-Biopharma-Company/default.aspx",
+        "https://news.bms.com/news/details/2021/Bristol-Myers-Squibb-Provides-Update-on-Status-of-Contingent-Value-Rights/default.aspx"
+      ]
+    },
+    {
+      "permno": 19502,
+      "effective_date": "2025-08-28",
+      "kind": "cash_nontransferable_right_merger",
+      "cash_per_share": 11.45,
+      "rights_per_share": 1.0,
+      "right_maximum_payment": 3.0,
+      "status": "terminal_valuation_unresolved",
+      "warning": "A maximum contingent payment is not market value and cannot be added as certain cash.",
+      "sources": ["https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240dex991.htm"]
+    },
+    {
+      "permno": 11850,
+      "effective_date": "2026-07-01",
+      "kind": "one_for_one_redomiciliation",
+      "successor_share_ratio": 1.0,
+      "status": "identity_bridge_documented",
+      "sources": ["https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/R9.htm"]
+    }
+  ]
+}
