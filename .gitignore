@@ -1,0 +1,11 @@
+data/
+outputs/
+.local/
+exports/
+.env
+.env.*
+__pycache__/
+*.pyc
+*.pt
+*.npz
+*.pkl

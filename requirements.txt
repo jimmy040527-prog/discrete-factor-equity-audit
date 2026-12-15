@@ -1,0 +1,6 @@
+# Tested environment: Python 3.11; exact installed versions recorded separately.
+numpy
+pandas
+torch==2.4.1
+pytest
+wrds

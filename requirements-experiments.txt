@@ -1,0 +1,2 @@
+# Residual VQ codebook fitting and downstream dependence-aware diagnostics.
+scikit-learn==1.9.1

@@ -1,0 +1,4 @@
+# Optional local Desktop API client. Requires signed-in Workspace on this Mac.
+lseg-data==2.1.1
+
+exchange-calendars==4.13.4
